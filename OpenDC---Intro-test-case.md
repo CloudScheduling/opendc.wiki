@@ -1,0 +1,26 @@
+Fabian provided an entry point to understand OpenDC: opendc-workflow/opendc-workflow-service/src/test/kotlin/org/opendc/workflow/service/WorkflowServiceTest.kt
+
+# Highlevel: What are (some of) the classes doing?
+- MeterProvider - class that captures metrics for us. Comes from [OpenTelemetry](https://opentelemetry.io/)
+- [MachineModel](https://github.com/CloudScheduling/opendc/blob/master/opendc-simulator/opendc-simulator-compute/src/main/kotlin/org/opendc/simulator/compute/model/MachineModel.kt) - simple container for the specs of a physical or virtual machine (a computer)
+   - contains CPUs, memory, networking and storage
+- [ComputeServiceHelper](https://github.com/CloudScheduling/opendc/blob/master/opendc-compute/opendc-compute-workload/src/main/kotlin/org/opendc/compute/workload/ComputeServiceHelper.kt): allows to replaying a workload trace (says it helps to simulate VM-based workloads)
+- [HostSpec](https://github.com/CloudScheduling/opendc/blob/master/opendc-compute/opendc-compute-workload/src/main/kotlin/org/opendc/compute/workload/topology/HostSpec.kt): a physical host that is associated with a machine
+- [Job](https://github.com/CloudScheduling/opendc/blob/master/opendc-workflow/opendc-workflow-api/src/main/kotlin/org/opendc/workflow/api/Job.kt): consists of a set of tasks as well as an ID (and other things)
+## Setup the environment
+- create a scheduler ([here](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-service/src/test/kotlin/org/opendc/workflow/service/WorkflowServiceTest.kt#L69)
+- create four hosts with a single machine ([here](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-service/src/test/kotlin/org/opendc/workflow/service/WorkflowServiceTest.kt#L75))
+   - 32 cores and 128GB RAM per machine
+
+## Configure WorkflowService (does the scheduling onto the machines)
+- have a WorkFlowScheduler that holds several policies that include scheduling of jobs and tasks (not our kind of policies though, details can be found in the doc-String for the individual policies)
+- [WorkflowServiceHelper](https://github.com/CloudScheduling/opendc/blob/master/opendc-workflow/opendc-workflow-workload/src/main/kotlin/org/opendc/workflow/workload/WorkflowServiceHelper.kt) allows replaying the trace, it gets therefore information about the clients, the clock and the scheduler
+
+## Replay trace
+- open from file ([here](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-service/src/test/kotlin/org/opendc/workflow/service/WorkflowServiceTest.kt#L88))
+- traces need to be converted into jobs ([here]())
+- replay trace ([here]())
+   - execution is a bit strange:
+      - the workflowHelper executes a series of jobs (from the trace)
+      - for each of the jobs [coroutines are created](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-workload/src/main/kotlin/org/opendc/workflow/workload/WorkflowServiceHelper.kt#L114), that finally end up at the class [WorkflowServiceImpl](https://github.com/CloudScheduling/opendc/blob/master/opendc-workflow/opendc-workflow-service/src/main/kotlin/org/opendc/workflow/service/internal/WorkflowServiceImpl.kt)
+      - in that class you find several stages of the reference architecture for the scheduler. The stage R5, that is where our policy comes into action, was pointed out by Fabian to be [here](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-service/src/main/kotlin/org/opendc/workflow/service/internal/WorkflowServiceImpl.kt#L349)
