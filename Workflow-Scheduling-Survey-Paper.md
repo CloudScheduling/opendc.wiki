@@ -66,6 +66,16 @@ See section 3.2. of referenced paper for other ± simple allocation policies.
 
 A "global" algorithm takes a sub-workflow whose pre-sub-workflows (i.e., sub-workflows it depends on) has already been scheduled. A start time for this sub-workflow is set and handed over to a "local" algorithm that finds a machine that can finish this sub-workflow at the earliest time. The local algorithm deals with conflicts etc. and calculates the end time of the sub-workflow and assigns it to a machine. The end time is the start time of dependent sub-workflows.
 
+### SCS
+[Auto-scaling to minimize cost and meet application deadlines in cloud workflows](https://doi.org/10.1145/2063384.2063449)
+
+Given a workflow and a soft deadline for each job, calculates a scheduling plan that minimizes the costs while still trying to meet all deadlines. One strategy to reduce the costs is, for example, to assign IO-intensive tasks to high-memory machines and compute-intensive tasks to high-CPU machines.
+
+### IaaS Cloud Partial Critical Paths
+[Deadline-constrained workflow scheduling algorithms for Infrastructure as a Service Clouds](https://doi.org/10.1016/j.future.2012.05.004)
+
+Minimizes total execution cost of a workflow while satisfying a user-defined deadline.
+
 ## Schedulers
 - [Google Omega](https://dl.acm.org/doi/abs/10.1145/2465351.2465386?casa_token=cuFZB77nUGgAAAAA:_y3orotGP7qPC-fCX-Up17I3Wrk3AX0LiRs-wURFFF5BwAk_jLOU1mfMYovCZZmQobxxlQFoa26i7g)
 - HTCondor
