@@ -47,6 +47,25 @@ Scheduling tasks is NP-hard, hence computing an optimal solution (exhaustive sea
 
 ![Overview of selected allocation policies](https://user-images.githubusercontent.com/12916585/141691417-e899dfc2-2278-4d16-96f5-cf3ab6ac12b1.png)
 
+### Min-Min
+[A Comparison of Eleven Static Heuristics for Mapping a Class of Independent Tasks onto Heterogeneous Distributed Computing Systems](https://doi.org/10.1006/jpdc.2000.1714)
+
+- input:
+  1. bag of independent tasks with no intertask data dependencies; number of tasks to execute denoted by 𝜏
+  2. number of machines 𝜇
+- goal: minimize makespan
+- operation mode: static, i.e., without taking runtime information into account; 𝜏 and 𝜇 are known beforehand; local optimization
+- operational description: for each task 𝑡 in the set of tasks that are not yet mapped to a machine, for each machine 𝑚, calculate the estimated completion time of 𝑡 on 𝑚. Assign the task with the smallest completion time to the corresponding machine. Rinse and repeat.
+
+See section 3.2. of referenced paper for other ± simple allocation policies.
+
+[Blythe et al. (2005)](https://doi.org/10.1109/CCGRID.2005.1558639) adapt the algorithm for data-dependent tasks. They also present a version that looks at the completion time of the whole workflow rather than single tasks (Greedy randomized adaptive search).
+
+### Titan
+[GridFlow: Workflow Management for Grid Computing](https://doi.org/10.1109/CCGRID.2003.1199369)
+
+A "global" algorithm takes a sub-workflow whose pre-sub-workflows (i.e., sub-workflows it depends on) has already been scheduled. A start time for this sub-workflow is set and handed over to a "local" algorithm that finds a machine that can finish this sub-workflow at the earliest time. The local algorithm deals with conflicts etc. and calculates the end time of the sub-workflow and assigns it to a machine. The end time is the start time of dependent sub-workflows.
+
 ## Schedulers
 - [Google Omega](https://dl.acm.org/doi/abs/10.1145/2465351.2465386?casa_token=cuFZB77nUGgAAAAA:_y3orotGP7qPC-fCX-Up17I3Wrk3AX0LiRs-wURFFF5BwAk_jLOU1mfMYovCZZmQobxxlQFoa26i7g)
 - HTCondor
