@@ -76,6 +76,27 @@ Given a workflow and a soft deadline for each job, calculates a scheduling plan 
 
 Minimizes total execution cost of a workflow while satisfying a user-defined deadline.
 
+### NN-DNSGA-II
+[Neural network based multi-objective evolutionary algorithm for dynamic workflow scheduling in cloud computing](https://doi.org/10.1016/j.future.2019.08.012)
+
+Evolutionary algorithm, not relevant for our project.
+
+### Ebadifard et Babamir
+[Scheduling scientific workflows on virtual machines using a Pareto and hypervolume based black hole optimization algorithm](https://doi.org/10.1007/s11227-020-03183-4)
+
+"Evolutionary multiobjective algorithm" which seems very complex to implement.
+[Flexible Container-Based Computing Platform on Cloud for Scientific Workflows](https://doi.org/10.1109/ICCCRI.2016.17)
+
+### COMSE
+[Flexible Container-Based Computing Platform on Cloud for Scientific Workflows](https://doi.org/10.1109/ICCCRI.2016.17)
+
+Paper not relevant
+
+### GRP-HEFT
+[GRP-HEFT: A Budget-Constrained Resource Provisioning Scheme for Workflow Scheduling in IaaS Clouds](https://doi.org/10.1109/TPDS.2019.2961098)
+
+Interesting approach, optimizing within a given budget. Nice paper. Will summarize soon.
+
 ## Schedulers
 - [Google Omega](https://dl.acm.org/doi/abs/10.1145/2465351.2465386?casa_token=cuFZB77nUGgAAAAA:_y3orotGP7qPC-fCX-Up17I3Wrk3AX0LiRs-wURFFF5BwAk_jLOU1mfMYovCZZmQobxxlQFoa26i7g)
 - HTCondor
