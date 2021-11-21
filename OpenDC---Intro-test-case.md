@@ -24,3 +24,7 @@ Fabian provided an entry point to understand OpenDC: opendc-workflow/opendc-work
       - the workflowHelper executes a series of jobs (from the trace)
       - for each of the jobs [coroutines are created](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-workload/src/main/kotlin/org/opendc/workflow/workload/WorkflowServiceHelper.kt#L114), that finally end up at the class [WorkflowServiceImpl](https://github.com/CloudScheduling/opendc/blob/master/opendc-workflow/opendc-workflow-service/src/main/kotlin/org/opendc/workflow/service/internal/WorkflowServiceImpl.kt)
       - in that class you find several stages of the reference architecture for the scheduler. The stage R5, that is where our policy comes into action, was pointed out by Fabian to be [here](https://github.com/CloudScheduling/opendc/blob/a921c9f847aabe72bdef42574d96f905d9fb2468/opendc-workflow/opendc-workflow-service/src/main/kotlin/org/opendc/workflow/service/internal/WorkflowServiceImpl.kt#L349)
+
+# Where to add our policies?
+[[/images/seqDiagram.png|ALT TEXT]]
+It seems like the _ComputeScheduler_ interface is responsible for selecting the right resources. Therefore, we probably need to either add filter to the _FilterScheduler_ or implement our own scheduler (which I highly doubt).
