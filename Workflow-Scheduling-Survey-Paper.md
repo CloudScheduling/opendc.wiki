@@ -8,7 +8,7 @@ The area of workflow scheduling can be split into four subcategories:
 3. Resource Provisioning: making resources available to a tenant after they have been allocated
 4. Applications and Services: concerned with services, environments, and resources offered by cloud providers
 
-> Workflow allocation is the process of placing the workflowsontoavailableresourcesinsuchawaythattheschedulingtargetsare met (see Section 5.2) while not violating any constraint. To achieve this, a workflow scheduler needs to take into considera-tion both global and/or local constraints and focus on a single ormultiple criteria (see Section 5.3).
+> Workflow allocation is the process of placing the workflows onto available resources in such a way that the scheduling targets are met (see Section 5.2) while not violating any constraint. To achieve this, a workflow scheduler needs to take into consideration both global and/or local constraints and focus on a single ormultiple criteria (see Section 5.3).
 
 ## Optimization targets (Section 5.2)
 - Makespan/runtime: total time elapsed between thestart and finish of the entire job;
