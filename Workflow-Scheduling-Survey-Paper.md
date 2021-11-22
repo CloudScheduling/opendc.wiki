@@ -92,10 +92,15 @@ Evolutionary algorithm, not relevant for our project.
 
 Paper not relevant
 
-### GRP-HEFT
+### Modified HEFT
 [GRP-HEFT: A Budget-Constrained Resource Provisioning Scheme for Workflow Scheduling in IaaS Clouds](https://doi.org/10.1109/TPDS.2019.2961098)
 
-Interesting approach, optimizing within a given budget. Nice paper. Will summarize soon.
+Interesting approach, optimizing within a given budget. Nice paper. But: The assumption is that costs are calculated per hour. Therefore, in their model, adding a task to a host while still keeping the running time below 1 hour does not increase the total costs.
+Approach:
+1. rank tasks using the upward-rank metric, which means that tasks with more dependent tasks are executed earlier
+2. try to schedule these tasks in an order so that the total running time per host instance is a multiple of 1 hour.
+
+But we can consider [HEFT](https://doi.org/10.1109/71.993206), which also ranks the tasks using their upward rank, but does not try to fill the 1-hour timeslots. Instead, it searches for the earliest idle time slot on a processor, beginning at the time the predecessor of the tasks to be scheduled finished.
 
 ### MOWO (Multi-objective Workflow Offloading)
 [Multi-objective scheduling of extreme data scientific workflows in Fog](https://doi.org/10.1016/j.future.2019.12.054)
