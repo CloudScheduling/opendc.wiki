@@ -313,6 +313,68 @@ The task that belongs to the job with the earliest deadline, is selected first
 ### BDAS
 [Budget and Deadline Aware e-Science Workflow Scheduling in Clouds](https://doi.org/10.1109/TPDS.2018.2849396)
 
+In this article, the authors introduce a new heuristic scheduling algorithm, 
+Budget Deadline Aware Scheduling (BDAS),
+that addresses eScience workflow scheduling under budget and deadline constraints in 
+Infrastructure as a Service (IaaS) clouds.
+
+-> Unable to access the paper!
+
+### MOGA (Multi-Objective Genetic Algorithm)
+[Multi-objective approach of energy efficient workflow scheduling in cloud environments](https://doi.org/10.1002/cpe.4949)
+
+The authors proposed a new Multi-Objective Genetic Algorithm(MOGA) for workflow scheduling
+in a cloud environment. MOGA considered the conflicting interest of the cloud stakeholders
+for optimization and provided a solution, which not only minimizes the makespan under the 
+budget and deadline constraints but also provided an energy efficient solution using the 
+dynamic voltage frequency scaling.
+
+-> Related to genetic algorithm, which is complex!
+
+### PSFS (Pareto-efficient Stepwise Frequency Selection Algorithm), CSFS-H (Cost-based Stepwise Frequency Selection from Heterogeneous Resources)
+[A Pareto-based approach for CPU provisioning of scientific workflows on clouds](https://doi.org/10.1016/j.future.2018.12.004)
+
+The authors propose an algorithm to select CPU frequency combinations for the execution of a scientific workflow on a predefined number of cloud
+resources identifying Pareto-efficient solutions with different cost and execution
+time trade-offs.
+
+The algorithm initially builds workflow execution schedules on
+the given number of resources for all different combinations of a small set of
+CPU frequencies (the size of this set will affect the efficiency of the algorithm) to
+compute an initial set of Pareto-efficient (non-dominated) solutions.
+
+Then, an attempt is made to improve the non-dominated solutions using the Cost-based Step-
+wise Frequency Selection from Heterogeneous Resources (CSFS-H) algorithm to
+check if better solutions can be achieved by lowering the CPU frequencies of selected resources.
+
+-> Seems too low level, talking about CPU frequencies. Not sure if we can even reproduce this!!
+
+### DNCPSO
+[A novel directional and non-local-convergent particle swarm optimization based workflow scheduling in cloud–edge environment](https://doi.org/10.1016/j.future.2019.03.005)
+
+the original PSO (particle swarm optimization) algorithm cannot obtain an optimal solution for the reasons of random search
+process and is easily convergent to local extremum. Then this directional and non-local-convergent particle swarm optimization
+(DNCPSO) algorithm will be proposed to make up for the short-
+comings of PSO.
+
+-> Related to mutation functions, and evolutionary computing. Way too complex to implement!
+
+### Wu et al.
+[An integrated algorithm for multi-agent fault-tolerant scheduling based on MOEA](https://doi.org/10.1016/j.future.2018.11.001)
+
+The main contributions of this paper are as follows:
+
+(1) A novel intrinsic plasticity inspired workflow rescheduling
+execution model is proposed to deal with the failed tasks efficiently.
+
+(2) An improved environmental selection method based on the
+combination of the reference point and the knee point is proposed
+to accelerate convergence and promote diversity.
+
+(3) An integrated scheme that combines the scheduling algorithm and the rescheduling algorithm is designed, which shows
+excellent performance in HV (hypervolume) and IGD (inverted generational distance).
+
+-> Based on evolutionary algorithm, and amongst the most complex ones!!!
 
 
 ## Schedulers
