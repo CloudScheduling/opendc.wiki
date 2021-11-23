@@ -27,4 +27,11 @@ Fabian provided an entry point to understand OpenDC: opendc-workflow/opendc-work
 
 # Where to add our policies?
 [[/images/seqDiagram.png|ALT TEXT]]
+- WorkflowServiceImpl (can distribute work) invokes a Server (server instance running on VM/physical machine)
+   - "start" changes state of server to "provisioning" and requests a schedule from ComputeServiceImpl
+- ComputeServiceImpl gets invoked after some time by TimerScheduler (can invoke execution of tasks in the future, basically like cron) (doSchedule)
+- doSchedule then invokes the FilterScheduler to decide on which Host (VM/physical machine) the task shall run
+   - FilterSchedule selects based on filters regarding Ram, CPU, Instances,...
+   - filtered list is then weighted based on criteria like Ram, CPU,.... 
+
 It seems like the _ComputeScheduler_ interface is responsible for selecting the right resources. Therefore, we probably need to either add filter to the _FilterScheduler_ or implement our own scheduler (which I highly doubt).
