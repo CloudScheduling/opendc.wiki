@@ -85,7 +85,6 @@ Evolutionary algorithm, not relevant for our project.
 [Scheduling scientific workflows on virtual machines using a Pareto and hypervolume based black hole optimization algorithm](https://doi.org/10.1007/s11227-020-03183-4)
 
 "Evolutionary multiobjective algorithm" which seems very complex to implement.
-[Flexible Container-Based Computing Platform on Cloud for Scientific Workflows](https://doi.org/10.1109/ICCCRI.2016.17)
 
 ### COMSE
 [Flexible Container-Based Computing Platform on Cloud for Scientific Workflows](https://doi.org/10.1109/ICCCRI.2016.17)
