@@ -45,7 +45,21 @@ Scheduling tasks is NP-hard, hence computing an optimal solution (exhaustive sea
 
 ## Allocation policies
 
+### Summaries
+
 ![Overview of selected allocation policies](https://user-images.githubusercontent.com/12916585/141691417-e899dfc2-2278-4d16-96f5-cf3ab6ac12b1.png)
+
+<details>
+  <summary>Some algorithms and their applications</summary>
+  <p>From "Workflow Scheduling Algorithms for Grid Computing"</p>
+  <img src="https://user-images.githubusercontent.com/12916585/143677298-5ecc7ccf-72e7-4648-abf4-c76546b930eb.png" alt="Overview of Best-Effort Scheduling Algorithms">
+</details>
+
+<details>
+  <summary>Another overview of scheduling algorithms</summary>
+  <p>From "A taxonomy and survey on scheduling algorithms for scientific workflows in IaaS cloud computing environments"</p>
+  <img src="https://user-images.githubusercontent.com/12916585/143677429-03d538a4-66a3-4e7a-9e3f-18a604432fc8.png" alt="Algorithm classification for the scheduling model">
+</details>
 
 ### Min-Min
 [A Comparison of Eleven Static Heuristics for Mapping a Class of Independent Tasks onto Heterogeneous Distributed Computing Systems](https://doi.org/10.1006/jpdc.2000.1714)
