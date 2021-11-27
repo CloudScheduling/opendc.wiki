@@ -69,7 +69,7 @@ Scheduling tasks is NP-hard, hence computing an optimal solution (exhaustive sea
   2. number of machines 𝜇
 - goal: minimize makespan
 - operation mode: static, i.e., without taking runtime information into account; 𝜏 and 𝜇 are known beforehand; local optimization
-- operational description: for each task 𝑡 in the set of tasks that are not yet mapped to a machine, for each machine 𝑚, calculate the estimated completion time of 𝑡 on 𝑚. Assign the task with the smallest completion time to the corresponding machine. Rinse and repeat.
+- operational description: for each task 𝑡 in the set of tasks that are not yet mapped to a machine, for each machine 𝑚, calculate the estimated completion time of 𝑡 on 𝑚. Assign the task with the smallest completion time to the corresponding machine. The completion time is the sum of the start time of a task on a certain machine plus its execution time on this very machine. Rinse and repeat.
 
 See section 3.2. of referenced paper for other ± simple allocation policies.
 
