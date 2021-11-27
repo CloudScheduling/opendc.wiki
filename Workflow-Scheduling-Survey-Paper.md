@@ -101,6 +101,13 @@ Approach:
 
 But we can consider [HEFT](https://doi.org/10.1109/71.993206), which also ranks the tasks using their upward rank, but does not try to fill the 1-hour timeslots. Instead, it searches for the earliest idle time slot on a processor, beginning at the time the predecessor of the tasks to be scheduled finished.
 
+### Multi-Objective HEFT
+[MOHEFT: A Multi-Objective List-based Methodfor Workflow Scheduling](https://doi.org/10.1109/CloudCom.2012.6427573)
+
+- Pareto-based list scheduling heuristic that provides the user with a set of tradeoff optimal solutions from where the one that better suits the user requirements can be manually selected
+- That is, a set of solutions is calculated where one is not necessarily better than the other. For example, solution 1 offers better performance, but solution 2 lower costs.
+- The preferred solution has to be chosen manually. The question is how we would do this in OpenDC.
+
 ### MOWO (Multi-objective Workflow Offloading)
 [Multi-objective scheduling of extreme data scientific workflows in Fog](https://doi.org/10.1016/j.future.2019.12.054)
 
@@ -379,6 +386,7 @@ to accelerate convergence and promote diversity.
 excellent performance in HV (hypervolume) and IGD (inverted generational distance).
 
 -> Based on evolutionary algorithm, and amongst the most complex ones!!!
+
 
 
 ## Schedulers
