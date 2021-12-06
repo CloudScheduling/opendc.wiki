@@ -35,3 +35,5 @@ Fabian provided an entry point to understand OpenDC: opendc-workflow/opendc-work
    - filtered list is then weighted based on criteria like Ram, CPU,.... 
 
 It seems like the _ComputeScheduler_ interface is responsible for selecting the right resources. Therefore, we probably need to either add filter to the _FilterScheduler_ or implement our own scheduler (which I highly doubt).
+
+![Inkodo-27 11 2021_211309](https://user-images.githubusercontent.com/12916585/143722222-a656dccd-a600-4514-8414-0debf0a4077c.png)
