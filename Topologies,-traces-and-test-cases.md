@@ -1,22 +1,23 @@
 # Topologies
 1. Intel CPUs
- `private fun createHomogenousHostSpec2(uid: Int): HostSpec {`
-        `// Machine model based on: https://www.spec.org/power_ssj2008/results/res2019q3/power_ssj2008-20190520-00966.html`
-        `val node = ProcessingNode("Intel", "am64", "Xeon Platinum 8280L", 56)`
-        `val cpus = List(node.coreCount) { ProcessingUnit(node, it, 2700.0) }`
-        `val memory = List(12) { MemoryUnit("Samsung", "Unknown", 3200.0, 16_000) }`
+ `
+private fun createHomogenousHostSpec2(uid: Int): HostSpec {
+        // Machine model based on: https://www.spec.org/power_ssj2008/results/res2019q3/power_ssj2008-20190520-00966.html
+        val node = ProcessingNode("Intel", "am64", "Xeon Platinum 8280L", 56)
+        val cpus = List(node.coreCount) { ProcessingUnit(node, it, 2700.0) }
+        val memory = List(12) { MemoryUnit("Samsung", "Unknown", 3200.0, 16_000) }
 
-        `val machineModel = MachineModel(cpus, memory)`
+        val machineModel = MachineModel(cpus, memory)
 
-        `return HostSpec(`
-            `UUID(0, uid.toLong()),`
-            `"host-$uid",`
-            `emptyMap(),`
-            `machineModel,`
-            `SimplePowerDriver(LinearPowerModel(250.0, 50.0)),`
-            `SimSpaceSharedHypervisorProvider()`
-        `)`
-    `}`
+        return HostSpec(
+            UUID(0, uid.toLong()),
+            "host-$uid",
+            emptyMap(),
+            machineModel,
+            SimplePowerDriver(LinearPowerModel(250.0, 50.0)),
+            SimSpaceSharedHypervisorProvider()
+        )
+    }`
 
 2. AMD CPUs 
 `private fun createHomogenousHostSpec(uid: Int): HostSpec {`
